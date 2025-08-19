@@ -1,0 +1,110 @@
+#include <stdio.h>
+#include <string.h>
+
+#define TAM 10
+
+void exibirTabuleiro(int tabuleiro[TAM][TAM]) {
+    for (int i = 0; i < TAM; i++) {
+        for (int j = 0; j < TAM; j++) {
+            printf("%d ", tabuleiro[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+void limparTabuleiro(int tabuleiro[TAM][TAM]) {
+    for (int i = 0; i < TAM; i++)
+        for (int j = 0; j < TAM; j++)
+            tabuleiro[i][j] = 0;
+}
+
+void posicionarNavios(int tabuleiro[TAM][TAM]) {
+    // Vertical (coluna 1)
+    for (int i = 0; i < 3; i++) {
+        tabuleiro[i][1] = 3;
+        printf("Navio V: (%d, 1)\n", i);
+    }
+
+    // Horizontal (linha 4)
+    for (int j = 3; j < 6; j++) {
+        tabuleiro[4][j] = 3;
+        printf("Navio H: (4, %d)\n", j);
+    }
+
+    // Diagonal Principal
+    for (int i = 0; i < 4; i++) {
+        tabuleiro[i][i] = 3;
+        printf("Navio D1: (%d, %d)\n", i, i);
+    }
+
+    // Diagonal Secundária
+    for (int i = 0; i < 4; i++) {
+        tabuleiro[i][TAM - 1 - i] = 3;
+        printf("Navio D2: (%d, %d)\n", i, TAM - 1 - i);
+    }
+}
+
+void habilidadeCone(int matriz[5][5]) {
+    limparTabuleiro(matriz);
+    int meio = 2;
+    for (int i = 0; i < 3; i++) {
+        for (int j = meio - i; j <= meio + i; j++) {
+            matriz[i][j] = 1;
+        }
+    }
+}
+
+void habilidadeCruz(int matriz[5][5]) {
+    limparTabuleiro(matriz);
+    for (int i = 0; i < 5; i++) {
+        matriz[2][i] = 1;
+        matriz[i][2] = 1;
+    }
+}
+
+void habilidadeOctaedro(int matriz[5][5]) {
+    limparTabuleiro(matriz);
+    matriz[0][2] = 1;
+    matriz[1][1] = matriz[1][2] = matriz[1][3] = 1;
+    matriz[2][2] = 1;
+    // Espelhamento inferior
+    matriz[3][1] = matriz[3][2] = matriz[3][3] = 1;
+    matriz[4][2] = 1;
+}
+
+void exibirHabilidade(int matriz[5][5]) {
+    for (int i = 0; i < 5; i++) {
+        for (int j = 0; j < 5; j++) {
+            printf("%d ", matriz[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+int main() {
+    int tabuleiro[TAM][TAM];
+    limparTabuleiro(tabuleiro);
+
+    printf("=== NÍVEL NOVATO / AVENTUREIRO ===\n");
+    posicionarNavios(tabuleiro);
+    printf("\nTabuleiro com navios (0 = vazio, 3 = navio):\n");
+    exibirTabuleiro(tabuleiro);
+
+    printf("\n=== NÍVEL MESTRE - Habilidades Especiais ===\n");
+
+    int habilidade[5][5];
+
+    printf("\n🌀 Cone:\n");
+    habilidadeCone(habilidade);
+    exibirHabilidade(habilidade);
+
+    printf("\n➕ Cruz:\n");
+    habilidadeCruz(habilidade);
+    exibirHabilidade(habilidade);
+
+    printf("\n🔷 Octaedro:\n");
+    habilidadeOctaedro(habilidade);
+    exibirHabilidade(habilidade);
+
+    return 0;
+}
